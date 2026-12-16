@@ -1,0 +1,54 @@
+# ESP32 Network-Connected Device
+
+## Project Description
+This project uses an ESP32 and a potentiometer to collect sensor readings and send the data to ThingSpeak through Wi-Fi. It also supports automatic Wi-Fi reconnection and offline data buffering when the network is unavailable.
+
+## Components Used
+- ESP32 DevKit
+- Potentiometer
+- Wokwi Simulator
+- ThingSpeak IoT Platform
+
+## Pin Connections
+
+| Potentiometer | ESP32 |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SIG | GPIO 34 |
+
+## Features
+- Reads analog values from the potentiometer.
+- Sends sensor data to ThingSpeak using Wi-Fi.
+- Automatically attempts Wi-Fi reconnection.
+- Stores readings in a temporary buffer during network disconnection.
+- Uploads buffered readings when connectivity is restored.
+
+## Technologies Used
+- Embedded C++
+- ESP32
+- Wi-Fi
+- ThingSpeak
+- Wokwi
+
+## Working Principle
+1. ESP32 reads the potentiometer value through GPIO 34.
+2. The readings are sent to ThingSpeak when Wi-Fi is available.
+3. If Wi-Fi disconnects, readings are stored in a temporary buffer.
+4. Once Wi-Fi reconnects, the buffered readings are uploaded to ThingSpeak.
+
+## Testing Results
+- Potentiometer readings successfully received.
+- Wi-Fi connectivity established.
+- ThingSpeak data transmission verified.
+- Automatic reconnection implemented.
+- Offline buffering and successful buffered data upload verified.
+
+## Expected Output
+Sensor readings are displayed in the Serial Monitor and ThingSpeak channel graph.
+
+## Note
+The offline buffer uses ESP32 RAM and can store up to 50 readings. Buffered data is lost if the ESP32 restarts or loses power.
+
+## Author
+Priyadharshini S
