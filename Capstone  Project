@@ -1,0 +1,32 @@
+## Project Description
+
+This project is an ESP32-based IoT sensor monitoring system that reads potentiometer values and sends data to the ThingSpeak cloud using Wi-Fi. It supports automatic network reconnection and offline data buffering to improve reliability.
+
+## Features
+
+- Reads analog sensor values using ESP32 GPIO 34.
+- Sends sensor data to ThingSpeak through Wi-Fi.
+- Displays sensor readings in a cloud dashboard.
+- Automatically reconnects when Wi-Fi is disconnected.
+- Stores readings temporarily during network failure.
+- Uploads buffered data after network reconnection.
+- Uses a 50-reading buffer for temporary data storage.
+- ## Power Management
+
+- The ESP32 is powered through a USB supply during simulation.
+- The potentiometer receives 3.3V from the ESP32.
+- Wi-Fi communication and sensor readings are managed efficiently.
+- A battery supply can be considered for future portable implementation.
+- Low-power modes can be explored to reduce energy consumption.
+- ## Reliability
+
+- Automatically reconnects to Wi-Fi when the connection is lost.
+- Temporarily stores sensor readings during network disconnection.
+- Uploads buffered readings after reconnection.
+- Uses a 50-reading temporary buffer.
+- Checks upload responses to avoid removing readings when uploads fail.
+
+## Limitations
+- Buffered readings are stored in RAM and are lost after a restart or power failure.
+- The system requires an active Wi-Fi connection to upload data.
+- The current prototype uses a potentiometer for sensor simulation.
