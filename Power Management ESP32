@@ -1,0 +1,7 @@
+## Power Management
+
+- The ESP32 is powered through a USB supply during simulation.
+- The potentiometer receives 3.3V from the ESP32.
+- Wi-Fi communication and sensor readings are managed efficiently.
+- A battery supply can be considered for future portable implementation.
+- Low-power modes can be explored to reduce energy consumption.
